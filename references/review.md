@@ -41,3 +41,14 @@ Répondre **oui / non / sans objet** avec une preuve (page, image, mesure). « N
 - [ ] BOM : références complètes, stock et cycle de vie revérifiés
 - [ ] Rotations vérifiées dans l'aperçu de l'assembleur
 - [ ] Risques restants écrits
+
+## Reprendre une carte existante
+L'ERC et le DRC ne voient pas une mauvaise idée bien câblée. Exemple : une carte sans erreur ERC avait un transistor monté à l'envers.
+1. Travailler sur une copie. Lancer `verify.py` et noter l'état de départ.
+2. Exporter la liste des connexions (`kicad-cli sch export netlist`) et la lire puce par puce avec les datasheets.
+3. Comparer au **schéma de référence** du fabricant : valeurs, broches à laisser en l'air, limites demandées aux pièces externes.
+4. Transistors : source et drain, et chemin de la diode interne quand il est bloqué.
+5. BOM : contrôler la pièce **achetée**, pas la valeur du schéma. Une variante d'un autre fabricant peut tenir moins de tension.
+6. Comparer brochage de la carte, logiciel et documentation.
+7. Après correction, comparer les deux listes de connexions : seuls les changements voulus doivent apparaître. Vérifier aussi que les positions des pièces inchangées n'ont pas bougé.
+8. Un fichier enregistré par une version récente de KiCad ne s'ouvre plus dans l'ancienne : prévenir l'auteur.
