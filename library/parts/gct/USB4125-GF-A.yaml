@@ -1,0 +1,36 @@
+schema_version: 1
+mpn: USB4125-GF-A
+manufacturer: gct
+description: "USB-C receptacle, power only, 6 contacts, horizontal, 1.00 mm shell stakes"
+category: connector
+package: { name: SMT with 4 through-hole shell stakes, page: 1 }
+status: extracted
+extracted_by: claude-opus-5-5
+datasheet:
+  url: https://gct.co/files/drawings/usb4125.pdf
+  revision: A6, 2025-11-20
+  sha256: ea33e0b40545e545bf698cbac3bb1c0f5a3fc7ca6b5b7fda83a63134d4affaa7
+  pages: 2
+limits:
+  - { name: VBUS current, kind: characteristic, max: 3, unit: A, condition: all VBUS pins together, page: 1 }
+  - { name: GND current, kind: characteristic, max: 4.25, unit: A, condition: all GND pins together, page: 1 }
+  - { name: Voltage rating, kind: characteristic, max: 48, unit: V, condition: DC, page: 1 }
+  - { name: Operating temperature, kind: recommended, min: -30, max: 85, unit: degC, page: 1 }
+pins:
+  - { number: A5, name: CC1, type: passive, page: 1 }
+  - { number: A9, name: VBUS, type: passive, page: 1 }
+  - { number: A12, name: GND, type: ground, page: 1 }
+  - { number: B5, name: CC2, type: passive, page: 1 }
+  - { number: B9, name: VBUS, type: passive, page: 1 }
+  - { number: B12, name: GND, type: ground, page: 1 }
+  - { number: SH, name: SHELL, type: passive, function: "Shell, listed as GND; four plated slots", page: 1 }
+kicad:
+  symbol: "Connector:USB_C_Receptacle_PowerOnly_6P"
+  footprint: "Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal"
+  libraries: 10.0.9
+  pin_aliases: { SH: SHIELD }
+distributors: { lcsc: C3151650 }
+notes:
+  - No data contacts. A sink needs one 5.1 kohm resistor to ground on each CC pin, which this drawing does not say.
+  - The 0190 suffix has 1.90 mm stakes and its own KiCad footprint.
+  - "Revision date is printed 20/11/25 and read as 20 November 2025."

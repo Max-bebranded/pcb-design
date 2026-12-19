@@ -36,7 +36,7 @@ Créer dans le projet `docs/brief.md` depuis `templates/brief.md`.
 1. **Cahier des charges.** Remplir le brief. Demander seulement ce qui change la conception.
 2. **Architecture.** Blocs, bilan de puissance, composants candidats. Lire `references/power.md`, `references/components.md`, et `references/robustness.md` si la carte a un convertisseur A/N, des câbles, des boutons ou des charges commutées. Chercher d'abord dans `library/blocks/` et `library/parts/`.
    → **Validation A : l'utilisateur approuve l'architecture.**
-3. **Composants.** Une fiche par composant actif ou connecteur, contrôlée par `check_part.py`.
+3. **Composants.** Une fiche par composant actif ou connecteur, contrôlée par `check_part.py`. Pièce manquante : skill `pcb-component`. Où chercher : `references/resources.md`.
 4. **Schéma.** Lire `references/kicad.md`. Circuit en code (atopile ou SKiDL) ou projet KiCad existant. ERC, puis simulation ngspice des parties sensibles. Écrire le plan de mesure (`references/bring-up.md`) pour placer les points de test.
    → **Validation B : l'utilisateur approuve le schéma.**
 5. **Placement puis routage.** Appliquer les règles du fabricant (`fab.py`). Lire `references/emc.md`, `references/layout.md`, et `references/high-speed-rf.md` pour USB, Ethernet, radio ou horloges rapides.
@@ -52,6 +52,8 @@ Créer dans le projet `docs/brief.md` depuis `templates/brief.md`.
 | `doctor.py` | Outils et accès présents |
 | `search_parts.py "<mots>"` | Recherche Mouser (`MOUSER_API_KEY`) |
 | `fetch_datasheet.py <url> <ref>` | PDF, empreinte SHA-256 et pages en image |
+| `new_part.py <url> <réf> --maker <clé> --by <qui>` | Brouillon de fiche et pages à lire |
+| `make_symbol.py <fiche>`, `make_footprint.py <plan.yaml>` | Symbole et empreinte absents de KiCad |
 | `check_part.py [fiche.yaml] [--kicad]` | Contrôle la fiche, et son brochage face à KiCad |
 | `line_check.py <mm> <montée ns>` | Dit si une piste est électriquement longue |
 | `trace_width.py <A> [--dt 10] [--oz 1] [--inner]` | Largeur de piste, estimation IPC-2221 |

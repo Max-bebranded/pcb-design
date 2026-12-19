@@ -2,8 +2,8 @@
 
 One pull request per part, or per small family.
 
-1. Download the datasheet **from the manufacturer**: `python3 scripts/fetch_datasheet.py <url> <MPN>` gives its SHA-256 and page images. Never commit the PDF.
-2. Copy `templates/part.yaml` to `library/parts/<manufacturer>/<MPN>.yaml`.
+1. `python3 scripts/new_part.py <datasheet url> <MPN> --maker <key> --by <you>` downloads the datasheet **from the manufacturer**, renders its pages and creates the draft card. Never commit the PDF.
+2. Use the official KiCad symbol and footprint. If one is missing: `make_symbol.py`, or `make_footprint.py` from `templates/footprint.yaml`.
 3. Fill it from the page **images**: text extraction mixes up table columns. Use the PDF page number, and your own words.
 4. Run `python3 scripts/check_part.py library/parts/<manufacturer>/<MPN>.yaml --kicad`.
 
@@ -12,6 +12,7 @@ One pull request per part, or per small family.
 - No value without a page. Unknown means absent, never guessed.
 - If the datasheet contradicts itself, write it in `notes`.
 - Pin names as in the datasheet. If KiCad spells one differently, explain it with `kicad.pin_aliases` after checking that it is the same pin.
+- The same reference can be sold by several makers. A card covers one maker, and the distributor code must be that maker's part.
 - No price, no stock: they change every day.
 - Using an AI is fine. Put its name in `extracted_by`.
 

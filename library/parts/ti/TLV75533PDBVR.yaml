@@ -36,5 +36,6 @@ layout_rules:
   - { rule: Input and output capacitors right next to the device, page: 21 }
   - { rule: Copper planes on the connections and thermal vias around the device, page: 21 }
 kicad: { symbol: "Regulator_Linear:TLV75533PDBV", footprint: "Package_TO_SOT_SMD:SOT-23-5", libraries: 10.0.9 }
+distributors: { lcsc: C404027 }
 notes:
   - The pinout changes with the package (DQN, DYD, DRV). This card covers DBV only.

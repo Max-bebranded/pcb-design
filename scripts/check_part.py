@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 from common import ROOT
 
 PARTS = ROOT / "library/parts"
+OWN = ROOT / "library/kicad"  # our own symbols and footprints, library name "OpenParts"
 SCHEMA = Draft202012Validator(json.loads((ROOT / "schema/part.schema.json").read_text(encoding="utf8")))
 GITLAB = "https://gitlab.com/kicad/libraries"
 
@@ -63,10 +64,12 @@ def footprint_pads(path):
 
 
 def official(card):
-    """Pins and pads from the official KiCad libraries, at the version named by the card."""
+    """Pins and pads from the official KiCad libraries, at the version named by the card, or from our own."""
     k = card["kicad"]
 
     def get(project, path):
+        if path.startswith("OpenParts."):
+            return OWN / path
         cache = ROOT / ".cache/kicad" / k["libraries"] / path
         if not cache.exists():
             url = f"{GITLAB}/{project}/-/raw/{k['libraries']}/{quote(path)}"
@@ -136,8 +139,16 @@ def check(card, symbol=None, footprint=None):
     return errors
 
 
+def file_name(mpn):
+    return re.sub(r"[^A-Za-z0-9._+-]", "_", str(mpn))
+
+
+def card_path(maker, mpn):
+    return PARTS / str(maker) / f"{file_name(mpn)}.yaml"
+
+
 def misplaced(path, card):
-    expected = PARTS / str(card.get("manufacturer")) / (re.sub(r"[^A-Za-z0-9._+-]", "_", str(card.get("mpn"))) + ".yaml")
+    expected = card_path(card.get("manufacturer"), card.get("mpn"))
     return [] if Path(path).resolve() == expected.resolve() else [f"file should be {expected.relative_to(ROOT)}"]
 
 

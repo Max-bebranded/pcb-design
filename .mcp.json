@@ -1,5 +1,6 @@
 {
   "mcpServers": {
-    "open-parts": { "command": "uv", "args": ["run", "server/parts_server.py"] }
+    "open-parts": { "command": "uv", "args": ["run", "server/parts_server.py"] },
+    "pcbparts": { "type": "http", "url": "https://pcbparts.dev/mcp" }
   }
 }

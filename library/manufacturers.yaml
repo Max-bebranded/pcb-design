@@ -7,3 +7,7 @@ st:
   name: STMicroelectronics
   aliases: [ST, STM]
   domains: [st.com]
+gct:
+  name: Global Connector Technology
+  aliases: [GCT]
+  domains: [gct.co]

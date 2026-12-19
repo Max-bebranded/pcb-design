@@ -11,6 +11,7 @@ datasheet:
   revision: DS4260 Rev 7, December 2021
   sha256: bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068
   pages: 20
+lifecycle: { state: active, checked: "2026-12-19", source: "DigiKey, through pcbparts.dev" }
 limits:
   - { name: "VPP, IEC 61000-4-2 air", kind: absolute-max, max: 15, unit: kV, page: 2 }
   - { name: "VPP, IEC 61000-4-2 contact", kind: absolute-max, max: 15, unit: kV, page: 2 }
@@ -31,5 +32,6 @@ layout_rules:
   - { rule: "Shortest possible tracks to the I/O, VBUS and GND pins", page: 6 }
   - { rule: Place next to the connector, page: 6 }
 kicad: { symbol: "Power_Protection:USBLC6-2SC6", footprint: "Package_TO_SOT_SMD:SOT-23-6", libraries: 10.0.9 }
+distributors: { lcsc: C7519 }
 notes:
-  - Lifecycle not confirmed. The ST product page could not be read on 2026-12-19.
+  - At least seven other makers sell parts under this same reference. This card covers the STMicroelectronics one only.

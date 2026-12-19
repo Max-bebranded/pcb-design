@@ -6,6 +6,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from check_part import PARTS, check, footprint_pads, load, misplaced, symbol_pins
 from fab import KICAD, apply, check as check_fab, eurocircuits
 from line_check import classify
+from make_footprint import footprint, place, problems, silk
+from make_symbol import symbol
+from new_part import draft
 from trace_width import width_mm
 
 CARD = dict(schema_version=1, mpn="X1", manufacturer="ti", description="d", category="ic-power",
@@ -106,6 +109,46 @@ class Server(unittest.TestCase):
         self.assertNotIn('"pins"', other_package)
         self.assertIn("TMP102AIDRLR", found)
         self.assertIn('"valid":false', invalid)
+
+
+class Component(unittest.TestCase):
+    spec = load(ROOT / "templates/footprint.yaml")
+
+    def read(self, text, reader, *args):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "f"
+            path.write_text(text)
+            return reader(path, *args)
+
+    def test_draft_is_filled_but_not_valid(self):
+        import yaml
+        card = yaml.safe_load(draft("A-1", "ti", "https://ti.com/x.pdf", "0" * 64, 12, "me"))
+        self.assertEqual((card["mpn"], card["datasheet"]["pages"], card["extracted_by"]), ("A-1", 12, "me"))
+        self.assertTrue(check(card))
+
+    def test_symbol_matches_every_card(self):
+        for path in PARTS.rglob("*.yaml"):
+            card = load(path)
+            pins = self.read(symbol(card), symbol_pins, card["mpn"])
+            self.assertEqual(pins, {p["number"]: p["name"] for p in card["pins"]})
+
+    def test_footprint_follows_the_drawing(self):
+        pads = {p["n"]: (p["x"], p["y"]) for p in place(self.spec)}
+        self.assertEqual((pads["1"], pads["3"], pads["4"], pads["5"]), ((-1.3, -0.95), (-1.3, 0.95), (1.3, 0.95), (1.3, -0.95)))
+        self.assertEqual(problems(self.spec, place(self.spec)), [])
+        self.assertEqual(self.read(footprint(self.spec), footprint_pads), {"1", "2", "3", "4", "5"})
+
+    def test_overlap_and_missing_source_are_refused(self):
+        bad = {**self.spec, "source": {}, "rows": [dict(pads=["1", "2"], start=[0, 0], step=[0, 0.6], size=[1, 0.6])]}
+        self.assertEqual(len(problems(bad, place(bad))), 4)
+
+    def test_silkscreen_stays_clear_of_pads(self):
+        pads = place(self.spec)
+        for x1, y1, x2, y2 in silk(self.spec["body"], pads):
+            for p in pads:
+                dx = max(min(x1, x2) - p["x"] - p["w"] / 2, p["x"] - p["w"] / 2 - max(x1, x2))
+                dy = max(min(y1, y2) - p["y"] - p["h"] / 2, p["y"] - p["h"] / 2 - max(y1, y2))
+                self.assertGreaterEqual(round(max(dx, dy), 6), 0.2)
 
 
 class Width(unittest.TestCase):

@@ -32,6 +32,7 @@ external_parts:
 layout_rules:
   - { rule: Bypass capacitor right next to the supply and ground pins, page: 22 }
 kicad: { symbol: "Sensor_Temperature:TMP102xxDRL", footprint: "Package_TO_SOT_SMD:SOT-563", libraries: 10.0.9 }
+distributors: { lcsc: C99269 }
 notes:
   - "7-bit address set by ADD0: GND 0x48, V+ 0x49, SDA 0x4A, SCL 0x4B (page 11)."
   - "The datasheet disagrees with itself: page 3 says to tie ADD0 to GND or V+, page 11 also lists SDA and SCL. GND and V+ are the safe choices."
