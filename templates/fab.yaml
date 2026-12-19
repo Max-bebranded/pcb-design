@@ -1,0 +1,15 @@
+# Règles d'un fabricant, en mm et dans la convention de KiCad : trou FINI, anneau = (pastille - trou fini) / 2.
+# Eurocircuits : ne pas remplir à la main, utiliser scripts/fab.py make.
+name: ""
+source: ""
+checked: ""          # AAAA-MM-JJ
+layers: null
+min_track_mm: null
+min_clearance_mm: null
+min_drill_mm: null
+min_annular_ring_mm: null
+min_via_diameter_mm: null
+min_hole_to_hole_mm: null
+min_hole_clearance_mm: null
+min_edge_clearance_mm: null
+notes: []

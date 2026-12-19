@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Component card",
+  "description": "One orderable part number. Every technical value cites a page of the exact datasheet identified by its SHA-256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mpn", "manufacturer", "description", "category", "package", "status", "extracted_by", "datasheet", "pins", "limits"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "mpn": { "$ref": "#/$defs/text", "description": "Full orderable part number, suffix included" },
+    "manufacturer": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Key in library/manufacturers.yaml" },
+    "description": { "$ref": "#/$defs/text" },
+    "category": { "enum": ["ic-power", "ic-mcu", "ic-sensor", "ic-interface", "ic-memory", "ic-analog", "ic-logic", "module-rf", "protection", "diode", "led", "transistor", "resistor", "capacitor", "inductor", "crystal", "connector", "switch", "relay", "other"] },
+    "package": {
+      "type": "object", "additionalProperties": false, "required": ["name", "page"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "code": { "type": "string", "description": "Manufacturer drawing code" }, "page": { "$ref": "#/$defs/page" } }
+    },
+    "status": { "enum": ["extracted", "reviewed", "tested"] },
+    "extracted_by": { "$ref": "#/$defs/text", "description": "GitHub login, or the name of the AI model" },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["by", "date", "scope"],
+        "properties": { "by": { "$ref": "#/$defs/text" }, "date": { "$ref": "#/$defs/date" }, "scope": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "tested_on": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["board", "date", "result"],
+        "properties": { "board": { "$ref": "#/$defs/text" }, "date": { "$ref": "#/$defs/date" }, "result": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "datasheet": {
+      "type": "object", "additionalProperties": false, "required": ["url", "revision", "sha256", "pages"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "revision": { "$ref": "#/$defs/text" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pages": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "errata": {
+      "type": "object", "additionalProperties": false, "required": ["checked", "result"],
+      "properties": { "checked": { "$ref": "#/$defs/date" }, "result": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https://" } }
+    },
+    "lifecycle": {
+      "type": "object", "additionalProperties": false, "required": ["state", "checked", "source"],
+      "properties": {
+        "state": { "enum": ["active", "nrnd", "last-time-buy", "obsolete"] },
+        "checked": { "$ref": "#/$defs/date" },
+        "source": { "$ref": "#/$defs/text" }
+      }
+    },
+    "limits": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "kind", "unit", "page"],
+        "anyOf": [{ "required": ["min"] }, { "required": ["typ"] }, { "required": ["max"] }],
+        "properties": {
+          "name": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["absolute-max", "recommended", "characteristic"] },
+          "min": { "$ref": "#/$defs/value" }, "typ": { "$ref": "#/$defs/value" }, "max": { "$ref": "#/$defs/value" },
+          "unit": { "enum": ["V", "mV", "kV", "A", "mA", "uA", "nA", "W", "mW", "ohm", "mohm", "kohm", "Mohm", "F", "mF", "uF", "nF", "pF", "H", "mH", "uH", "nH", "Hz", "kHz", "MHz", "GHz", "s", "ms", "us", "ns", "ps", "degC", "degC/W", "dB", "dBm", "%", "bit", "1"] },
+          "condition": { "type": "string" },
+          "page": { "$ref": "#/$defs/page" }
+        }
+      }
+    },
+    "pins": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["number", "name", "type", "page"],
+        "properties": {
+          "number": { "type": "string", "minLength": 1 },
+          "name": { "$ref": "#/$defs/text" },
+          "type": { "enum": ["power-in", "power-out", "ground", "input", "output", "bidirectional", "open-drain", "analog", "passive", "no-connect"] },
+          "function": { "type": "string" },
+          "page": { "$ref": "#/$defs/page" }
+        }
+      }
+    },
+    "external_parts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["value", "role", "page"],
+        "properties": { "value": { "$ref": "#/$defs/text" }, "role": { "$ref": "#/$defs/text" }, "page": { "$ref": "#/$defs/page" } }
+      }
+    },
+    "layout_rules": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["rule", "page"],
+        "properties": { "rule": { "$ref": "#/$defs/text" }, "page": { "$ref": "#/$defs/page" } }
+      }
+    },
+    "kicad": {
+      "type": "object", "additionalProperties": false, "required": ["symbol", "footprint", "libraries"],
+      "properties": {
+        "symbol": { "type": "string", "pattern": "^[^:/]+:[^:/]+$" },
+        "footprint": { "type": "string", "pattern": "^[^:/]+:[^:/]+$" },
+        "libraries": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "Tag of the official KiCad libraries" },
+        "pin_aliases": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Pin number to symbol pin name, when KiCad spells it differently" }
+      }
+    },
+    "distributors": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "lcsc": { "type": "string", "pattern": "^C[0-9]+$" }, "mouser": { "type": "string" }, "digikey": { "type": "string" } }
+    },
+    "notes": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "date": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "page": { "type": "integer", "minimum": 1 },
+    "value": { "anyOf": [{ "type": "number" }, { "type": "string", "pattern": "[A-Z]" }], "description": "Number, or an expression such as 'VIN + 0.3'" }
+  }
+}

@@ -1,0 +1,10 @@
+name: Wrong data
+description: A value or a pin in a card is wrong
+labels: [wrong-data]
+body:
+  - type: input
+    attributes: { label: Full orderable reference }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What is wrong, and what the datasheet says", description: "Datasheet revision and page" }
+    validations: { required: true }

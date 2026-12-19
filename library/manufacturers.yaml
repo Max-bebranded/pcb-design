@@ -1,0 +1,9 @@
+# key: name, aliases used by distributors, and domains allowed for datasheet links
+ti:
+  name: Texas Instruments
+  aliases: [TI, Texas Instruments Inc.]
+  domains: [ti.com]
+st:
+  name: STMicroelectronics
+  aliases: [ST, STM]
+  domains: [st.com]

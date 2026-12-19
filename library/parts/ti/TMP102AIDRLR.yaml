@@ -1,0 +1,37 @@
+schema_version: 1
+mpn: TMP102AIDRLR
+manufacturer: ti
+description: Digital temperature sensor, I2C and SMBus, with alert output
+category: ic-sensor
+package: { name: SOT-563, code: DRL, page: 26 }
+status: extracted
+extracted_by: claude-opus-5-5
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/tmp102.pdf
+  revision: SBOS397I, June 2024
+  sha256: c9da6620ef95f75ce94372f670a84d168e05922dd32cebfaa6517083f15ebfaf
+  pages: 33
+lifecycle: { state: active, checked: "2026-12-19", source: "Datasheet addendum dated 2026-04-13, page 26" }
+limits:
+  - { name: V+, kind: absolute-max, max: 4, unit: V, page: 4 }
+  - { name: "SCL, SDA, ADD0 voltage", kind: absolute-max, min: -0.5, max: 4, unit: V, page: 4 }
+  - { name: ALERT voltage, kind: absolute-max, max: V+ + 0.3, unit: V, condition: and never above 4 V, page: 4 }
+  - { name: TJ, kind: absolute-max, max: 150, unit: degC, page: 4 }
+  - { name: V+, kind: recommended, min: 1.4, typ: 3.3, max: 3.6, unit: V, page: 4 }
+  - { name: TA, kind: recommended, min: -40, max: 125, unit: degC, page: 4 }
+pins:
+  - { number: "1", name: SCL, type: input, function: I2C clock, page: 3 }
+  - { number: "2", name: GND, type: ground, page: 3 }
+  - { number: "3", name: ALERT, type: open-drain, function: "Overtemperature alert, needs a pull-up", page: 3 }
+  - { number: "4", name: ADD0, type: input, function: Address select, page: 3 }
+  - { number: "5", name: V+, type: power-in, function: Supply, page: 3 }
+  - { number: "6", name: SDA, type: open-drain, function: "I2C data, needs a pull-up", page: 3 }
+external_parts:
+  - { value: 10 nF, role: Supply bypass capacitor, page: 20 }
+  - { value: "5 kohm typical, at most 3 mA per pin", role: "Pull-ups on SCL, SDA and ALERT", page: 20 }
+layout_rules:
+  - { rule: Bypass capacitor right next to the supply and ground pins, page: 22 }
+kicad: { symbol: "Sensor_Temperature:TMP102xxDRL", footprint: "Package_TO_SOT_SMD:SOT-563", libraries: 10.0.9 }
+notes:
+  - "7-bit address set by ADD0: GND 0x48, V+ 0x49, SDA 0x4A, SCL 0x4B (page 11)."
+  - "The datasheet disagrees with itself: page 3 says to tie ADD0 to GND or V+, page 11 also lists SDA and SCL. GND and V+ are the safe choices."

@@ -1,0 +1,22 @@
+# Save as library/parts/<manufacturer>/<MPN>.yaml ; rules in schema/part.schema.json
+schema_version: 1
+mpn: ""                 # full orderable reference, suffix included
+manufacturer: ""        # key in library/manufacturers.yaml
+description: ""
+category: ""
+package: { name: "", code: "", page: null }
+status: extracted       # extracted | reviewed | tested
+extracted_by: ""        # GitHub login or AI model
+reviews: []             # - { by: "", date: "YYYY-MM-DD", scope: "pinout and limits" }
+datasheet: { url: "", revision: "", sha256: "", pages: null }
+# errata: { checked: "YYYY-MM-DD", result: "none found" }                 # required from "reviewed"
+# lifecycle: { state: active, checked: "YYYY-MM-DD", source: "" }         # required from "reviewed"
+limits:
+  - { name: "", kind: absolute-max, min: null, max: null, unit: V, page: null }
+pins:
+  - { number: "1", name: "", type: "", function: "", page: null }
+external_parts: []      # - { value: "", role: "", page: 1 }
+layout_rules: []        # - { rule: "", page: 1 }
+# kicad: { symbol: "Library:Symbol", footprint: "Library:Footprint", libraries: 10.0.9 }
+# distributors: { lcsc: "", mouser: "", digikey: "" }
+notes: []

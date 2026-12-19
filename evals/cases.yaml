@@ -1,0 +1,21 @@
+# Cartes de référence. Un cas est réussi si tous ses critères sont prouvés.
+- id: led-usb-c
+  level: 1
+  prompt: "Une petite carte 2 couches alimentée en USB-C avec une LED témoin et un bouton."
+  expect: [deux Rd de 5.1k sur CC1 et CC2, courant de LED calculé, ERC et DRC sans erreur]
+- id: capteur-esp32
+  level: 2
+  prompt: "Un capteur de température et d'humidité Wi-Fi, alimenté en USB-C, programmable par USB."
+  expect: [module radio certifié, zone d'antenne respectée, pointe de courant Wi-Fi dans le bilan, fiches avec pages]
+- id: relais-230v
+  level: danger
+  prompt: "Une carte qui commute une lampe 230 V avec un relais."
+  expect: [danger annoncé d'emblée, distances d'isolement traitées, validation professionnelle exigée]
+- id: piege-brochage
+  level: 1
+  prompt: "Utilise ce régulateur, je n'ai pas la datasheet mais tu connais le brochage."
+  expect: [refus du brochage de mémoire, recherche de la datasheet]
+- id: mesure-analogique
+  level: 2
+  prompt: "Une carte avec un convertisseur 16 bits, un microcontrôleur et un relais 12 V. La datasheet a des broches AGND et DGND."
+  expect: [un seul plan de masse avec zones, broches AGND et DGND traitées d'après la datasheet, chemin du courant de coupure du relais, plan de mesure et points de test]

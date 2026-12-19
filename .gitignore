@@ -1,0 +1,6 @@
+.env
+library/datasheets/*
+!library/datasheets/.gitkeep
+__pycache__/
+.cache/
+.DS_Store

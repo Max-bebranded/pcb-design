@@ -1,0 +1,40 @@
+schema_version: 1
+mpn: TLV75533PDBVR
+manufacturer: ti
+description: 3.3 V, 500 mA low-dropout linear regulator with enable
+category: ic-power
+package: { name: SOT-23-5, code: DBV, page: 28 }
+status: extracted
+extracted_by: claude-opus-5-5
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+  revision: SBVS320D, September 2024
+  sha256: 45404def9a9117803716726ee36e84a4d53d93bc1e430b5c26859c97bc323438
+  pages: 51
+lifecycle: { state: active, checked: "2026-12-19", source: "Datasheet addendum dated 2026-12-02, page 28" }
+limits:
+  - { name: VIN, kind: absolute-max, min: -0.3, max: 6.0, unit: V, page: 4 }
+  - { name: VEN, kind: absolute-max, min: -0.3, max: 6.0, unit: V, page: 4 }
+  - { name: VOUT, kind: absolute-max, min: -0.3, max: VIN + 0.3, unit: V, condition: "or 6.0 V, whichever is smaller", page: 4 }
+  - { name: TJ, kind: absolute-max, min: -40, max: 150, unit: degC, page: 4 }
+  - { name: VIN, kind: recommended, min: 1.45, max: 5.5, unit: V, page: 4 }
+  - { name: VEN, kind: recommended, min: 0, max: 5.5, unit: V, page: 4 }
+  - { name: IOUT, kind: recommended, min: 0, max: 500, unit: mA, page: 4 }
+  - { name: CIN, kind: recommended, min: 1, unit: uF, page: 4 }
+  - { name: COUT, kind: recommended, min: 1, max: 200, unit: uF, page: 4 }
+  - { name: TJ, kind: recommended, min: -40, max: 125, unit: degC, page: 4 }
+pins:
+  - { number: "1", name: IN, type: power-in, function: Supply input, page: 3 }
+  - { number: "2", name: GND, type: ground, page: 3 }
+  - { number: "3", name: EN, type: input, function: "High turns the regulator on, low shuts it down", page: 3 }
+  - { number: "4", name: NC, type: no-connect, function: No internal connection, page: 3 }
+  - { number: "5", name: OUT, type: power-out, function: Regulated output, page: 3 }
+external_parts:
+  - { value: "1 uF or more, X5R or X7R", role: Input capacitor, page: 15 }
+  - { value: "1 uF to 200 uF, X5R or X7R, at least 0.47 uF effective under DC bias", role: "Output capacitor, needed for stability", page: 15 }
+layout_rules:
+  - { rule: Input and output capacitors right next to the device, page: 21 }
+  - { rule: Copper planes on the connections and thermal vias around the device, page: 21 }
+kicad: { symbol: "Regulator_Linear:TLV75533PDBV", footprint: "Package_TO_SOT_SMD:SOT-23-5", libraries: 10.0.9 }
+notes:
+  - The pinout changes with the package (DQN, DYD, DRV). This card covers DBV only.

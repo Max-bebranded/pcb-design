@@ -1,0 +1,41 @@
+# Tableau relevé à l'œil sur l'image officielle, en mm. Sert à fab.py, pas directement à export.py.
+name: Eurocircuits
+checked: "2026-12-19"
+table_date: "2024-05-07"
+sources:
+  - https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/classification/
+  - https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/
+  - https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/copper-layers/
+# width = OTW/ITW, gap = OTT-OTP-OPP/ITT-ITP-IPP, oar/iar = anneaux depuis l'OUTIL, ipi = trou non relié vers cuivre interne
+pattern:
+  3: { width: 0.250, gap: 0.250, oar: 0.200, iar: 0.200, ipi: 0.275, services: tous }
+  4: { width: 0.200, gap: 0.200, oar: 0.150, iar: 0.150, ipi: 0.225, services: tous }
+  5: { width: 0.175, gap: 0.175, oar: 0.150, iar: 0.150, ipi: 0.225, services: tous }
+  6: { width: 0.150, gap: 0.150, oar: 0.125, iar: 0.125, ipi: 0.200, services: tous }
+  7: { width: 0.125, gap: 0.125, oar: 0.125, iar: 0.125, ipi: 0.200, services: "STANDARD, DEFINED IMPEDANCE, RF, SEMI-FLEX" }
+  8: { width: 0.100, gap: 0.100, oar: 0.100, iar: 0.125, ipi: 0.200, services: "STANDARD, DEFINED IMPEDANCE, RF" }
+  9: { width: 0.090, gap: 0.090, oar: 0.100, iar: 0.100, ipi: 0.200, services: "STANDARD, DEFINED IMPEDANCE, RF" }
+# pth/npth = trou fini minimal ; outil = fini + 0.10 (métallisé) ou fini (non métallisé)
+drill:
+  A: { pth: 0.50, npth: 0.60, max_thickness: 3.20, services: tous }
+  B: { pth: 0.35, npth: 0.45, max_thickness: 3.20, services: "PCB proto, STANDARD, DEFINED IMPEDANCE, RF, SEMI-FLEX, BINDI" }
+  C: { pth: 0.25, npth: 0.35, max_thickness: 2.40, services: "PCB proto, STANDARD, DEFINED IMPEDANCE, RF, SEMI-FLEX, BINDI" }
+  D: { pth: 0.15, npth: 0.25, max_thickness: 2.00, services: "STANDARD, DEFINED IMPEDANCE, RF, SEMI-FLEX" }
+  E: { pth: 0.10, npth: 0.20, max_thickness: 1.60, services: "STANDARD, DEFINED IMPEDANCE, RF, SEMI-FLEX" }
+# Cuivre de base en µm : isolement et largeur minimaux, identiques dehors et dedans
+copper:
+  12: { gap: 0.090, width: 0.090 }
+  18: { gap: 0.100, width: 0.090 }
+  35: { gap: 0.125, width: 0.125 }
+  70: { gap: 0.200, width: 0.200 }
+  105: { gap: 0.250, width: 0.250 }
+plating_allowance: 0.10     # outil - trou fini, trous métallisés
+hole_to_hole_tool: 0.25     # bord à bord des outils
+edge: { outer: 0.25, inner: 0.40, vcut: 0.45 }
+notes:
+  - "Garder une petite marge au-dessus des limites d'une classe (recommandation Eurocircuits)."
+  - "Trous finis <= 0.45 mm : traités comme vias et réductibles de 0.30 mm. Pour une petite broche de composant, régler « Holes <= may be reduced » dans le configurateur."
+  - "Anneau conseillé de 0.30 mm autour d'un trou non métallisé relié au cuivre."
+  - "Fente finie minimale 0.50 mm ; angles intérieurs fraisés au rayon de 1 mm par défaut."
+  - "Perçages métallisés et non métallisés dans des fichiers séparés."
+  - "Plating Index >= 0.40 exigé pour appliquer ce tableau : le lire dans PCB Visualizer."
